@@ -36,8 +36,8 @@ datasets:
       path: data/raw/news/stocknews/Combined_News_DJIA.csv
       range: [2008-08-08, 2016-07-01]
     - source: Arctic Shift Reddit archive, rebuilt the same way (top 25 r/worldnews by score)
-      path: data/raw/news/reddit_days/{date}.json  # scripts/sync_news.py (backfill still running)
-      range: [2021-04-22, 2026-11-13]               # filling backwards towards 2016-07
+      path: data/raw/news/worldnews_djia_2016_2026.csv  # Combined_News_DJIA layout, one row per Dow trading day
+      range: [2016-07-05, 2026-11-13]                    # 2,607 days; later days come from reddit_days/{date}.json
   company_news:
     source: Kaggle "Massive Stock News Analysis DB for NLP Backtests" (ticker-tagged headlines)
     path: [data/raw/news/company/raw_analyst_ratings.csv, data/raw/news/company/raw_partner_headlines.csv]

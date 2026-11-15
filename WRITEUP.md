@@ -53,8 +53,8 @@ We started from suggested project 4.2.4 (news headlines and the stock market) an
 - Yahoo Finance daily prices for the Dow, 49 current and past members, AMD and Mosaic (1992–2026)
 - FRED macro data
 - Wikipedia's history of Dow members: 60 membership spells, checked to always total 30
-- about 85,000 world-news headlines (Kaggle 2008–2016, plus our own rebuild for 2021–2026 from the Arctic Shift
-  Reddit archive)
+- about 115,000 world-news headlines, the top 25 per trading day with no gaps (Kaggle 2008–2016, plus our
+  own rebuild for July 2016 – Nov 2026 from the Arctic Shift Reddit archive)
 - 3 million company headlines (Kaggle)
 
 **Cleaning:**

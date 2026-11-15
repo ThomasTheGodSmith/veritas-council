@@ -50,7 +50,7 @@ Settings chosen on training years: full budget with a gap-aware stop; direction 
 | Always buy + stop-loss | S$2,994 | S$2,494 (+499%) | S$869 to S$5,585 | -59% | 26.0 | S$80 |
 | **Council** | S$2,708 | S$2,208 (+442%) | S$551 to S$5,961 | -54% | 5.2 | S$66 |
 
-Validation accuracy of each analyst (2016–2019): momentum 52.9%, mean reversion 54.0%, ml forecaster 45.0%, risk officer 52.6%, news reaction 37.8%, pattern oracle 37.3%, raw reader 41.2%, market regime 37.3%, macro 37.7%. Always-up scores 62.7%.
+Validation accuracy of each analyst (2016–2019): momentum 52.9%, mean reversion 54.0%, ml forecaster 45.0%, risk officer 52.6%, news reaction 38.6%, pattern oracle 37.3%, raw reader 41.2%, market regime 37.3%, macro 37.7%. Always-up scores 62.7%.
 
 ## Johnson & Johnson (steady stock)
 
@@ -76,7 +76,7 @@ Settings chosen on training years: full budget with a gap-aware stop; direction 
 | Always buy + stop-loss | S$436 | S$-64 (-13%) | S$179 to S$844 | -73% | 20.6 | S$72 |
 | **Council** | S$435 | S$-65 (-13%) | S$124 to S$989 | -71% | 8.6 | S$72 |
 
-Validation accuracy of each analyst (2016–2019): momentum 49.6%, mean reversion 51.7%, ml forecaster 49.9%, risk officer 56.6%, news reaction 50.7%, pattern oracle 45.1%, raw reader 55.0%, market regime 48.6%, macro 55.0%. Always-up scores 55.0%.
+Validation accuracy of each analyst (2016–2019): momentum 49.6%, mean reversion 51.7%, ml forecaster 49.9%, risk officer 56.6%, news reaction 46.2%, pattern oracle 45.1%, raw reader 55.0%, market regime 48.6%, macro 55.0%. Always-up scores 55.0%.
 
 ## The Dow index on its own
 

@@ -20,7 +20,8 @@ uv run python scripts/sync_news.py          # news, copied from D:/code/veritas_
 | Splits | `splits.csv` | all splits in the member files | Yahoo Finance |
 | Dow membership | `membership/dow_membership.csv` | 60 membership spells, 1991-05-06 → today | Wikipedia, hand-mapped |
 | Market news | `news/stocknews/Combined_News_DJIA.csv` | 2008-08-08 → 2016-07-01 | Kaggle (aaron7sun) |
-| Market news | `news/reddit_days/*.json` | 2021-04-22 → 2026-11-13 (backfill still running) | Arctic Shift Reddit archive |
+| Market news | `news/worldnews_djia_2016_2026.csv` | 2016-07-05 → 2026-11-13, 2,607 trading days | Arctic Shift Reddit archive, Kaggle layout |
+| Market news (website top-up) | `news/reddit_days/*.json` | only days after 2026-11-13 are used | Arctic Shift Reddit archive |
 | Company news | `news/company/*.csv` | 2009-02-14 → 2020-06-11 | Kaggle (miguelaenlle) |
 | Macro | `macro/<series>.csv` | fed funds, 10y, 2y, 10y−2y, 10y−3m, VIX, WTI oil, CPI, unemployment from before 1992; broad dollar from 2006 | FRED |
 | Cross-asset | `prices/^VIX.csv`, `^TNX`, `DX-Y.NYB`, `CL=F` | 1990 → today (oil futures from 2000) | Yahoo Finance |
@@ -55,10 +56,10 @@ uv run python scripts/sync_news.py          # news, copied from D:/code/veritas_
 - **Ticker lines that aren't quite the same company:** JPM before 2000 is Chase Manhattan, C (1997–98) is
   Travelers Group, and the DD line runs through the DowDuPont merger. Spin-offs (GE, MO, 3M, DD, Honeywell)
   are not split-adjusted, which is correct for real prices but shows up as one-day drops in returns.
-- **Market news has a gap from 2016-07 to 2021-04** while the Reddit backfill runs. With the shared cutoff
-  (train to 2019, test 2020–2026), the news test years are covered from 2021-04. News training currently ends
-  2016-07, so the 2016–2019 validation slice has no news until the backfill reaches it. Re-run
-  `scripts/sync_news.py` then `python -m council.splits` to pick up new days.
+- **Market news is continuous from 2008-08 to 2026-11** (16 Nov): the 2016-07 to 2021-04 gap was filled by
+  `worldnews_djia_2016_2026.csv`, the top 25 r/worldnews titles per Dow trading day in the Kaggle layout.
+  Removed or deleted titles were dropped, so 8 days have fewer than 25. Only titles, scores and timestamps were
+  taken, with no usernames. Before/after results: `NEWS_UPDATE_COMPARISON.md`.
 - **Company news ends in June 2020**, so the News-Reaction analyst can't use company headlines in the test
   window. Inside it, it falls back to market-level headlines. Alpaca's News API would fill this but needs keys.
 - **Macro release lag (leakage):** CPI and unemployment are dated by the month they describe but published

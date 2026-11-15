@@ -2,7 +2,7 @@
 ===== split: python -m council.splits
 prices        train    52,765 rows to 2019-12-31   test    13,822 rows from 2020-01-02
 macro         train    55,842 rows to 2019-12-31   test    14,731 rows from 2020-01-01
-market_news   train    49,718 rows to 2016-07-01   test    34,975 rows from 2021-04-22
+market_news   train    71,718 rows to 2019-12-31   test    43,162 rows from 2020-01-02
 company_news  train         0 rows to NaT   test         0 rows from NaT
 {
   "first_year": 1992,
@@ -41,12 +41,12 @@ fit rows 6,027 (1992-01-02 to 2015-12-02), validation rows 986 (2016-01-04 to 20
 [news_reaction] fitting on fit years ...
   news_reaction: 1,795 of 6,027 fit rows have news (2008-08-11 to 2015-12-02), vocabulary 16,279
   news_reaction: fold-3 log loss by C {0.001: 0.6808, 0.003: 0.6742, 0.01: 0.6743, 0.03: 0.678, 0.1: 0.681, 0.3: 0.6839}, base rate alone 0.6817
-  news_reaction: C=0.003, out-of-fold text accuracy 0.641, combiner weights (logit p_text, retrieved, volume) = [-0.178, 0.005, 0.0]
+  news_reaction: C=0.003, out-of-fold text accuracy 0.641, combiner weights (logit p_text, retrieved, volume) = [-0.178, 0.001, 0.0]
 [news_reaction] validation accuracy 0.688 (n=986); refitting on all training years ...
-  news_reaction: 1,935 of 7,033 fit rows have news (2008-08-11 to 2016-07-01), vocabulary 17,429
-  news_reaction: fold-3 log loss by C {0.001: 0.6792, 0.003: 0.6714, 0.01: 0.67, 0.03: 0.6722, 0.1: 0.6739, 0.3: 0.675}, base rate alone 0.6749
-  news_reaction: C=0.01, out-of-fold text accuracy 0.639, combiner weights (logit p_text, retrieved, volume) = [-0.126, 0.03, 0.0]
-[news_reaction] saved (5s)
+  news_reaction: 2,774 of 7,033 fit rows have news (2008-08-11 to 2019-12-02), vocabulary 20,000
+  news_reaction: fold-3 log loss by C {0.001: 0.6643, 0.003: 0.6464, 0.01: 0.6346, 0.03: 0.6307, 0.1: 0.6298, 0.3: 0.6312}, base rate alone 0.6283
+  news_reaction: C=0.1, out-of-fold text accuracy 0.666, combiner weights (logit p_text, retrieved, volume) = [-0.032, 0.12, 0.0]
+[news_reaction] saved (6s)
 [pattern_oracle] fitting on fit years ...
   pattern_oracle: 1 tickers, 6,026 tokens, 197 windows, 217,280 parameters
   pattern_oracle epoch 1/6: loss 4.3231 (uniform guess = 4.1589), 1s
@@ -58,12 +58,12 @@ fit rows 6,027 (1992-01-02 to 2015-12-02), validation rows 986 (2016-01-04 to 20
 [pattern_oracle] validation accuracy 0.683 (n=986); refitting on all training years ...
   pattern_oracle: 1 tickers, 7,032 tokens, 230 windows, 217,280 parameters
   pattern_oracle epoch 1/6: loss 4.3187 (uniform guess = 4.1589), 1s
-  pattern_oracle epoch 2/6: loss 4.3045 (uniform guess = 4.1589), 2s
-  pattern_oracle epoch 3/6: loss 4.2726 (uniform guess = 4.1589), 3s
+  pattern_oracle epoch 2/6: loss 4.3045 (uniform guess = 4.1589), 3s
+  pattern_oracle epoch 3/6: loss 4.2726 (uniform guess = 4.1589), 4s
   pattern_oracle epoch 4/6: loss 4.2422 (uniform guess = 4.1589), 5s
   pattern_oracle epoch 5/6: loss 4.2230 (uniform guess = 4.1589), 6s
-  pattern_oracle epoch 6/6: loss 4.2166 (uniform guess = 4.1589), 7s
-[pattern_oracle] saved (59s)
+  pattern_oracle epoch 6/6: loss 4.2166 (uniform guess = 4.1589), 8s
+[pattern_oracle] saved (58s)
 [raw_reader] fitting on fit years ...
   raw_reader: 5,908 windows, 8,465 parameters
   raw_reader epoch 1/3: loss 0.6871 (base-rate guess = 0.6612), 0s
@@ -77,7 +77,7 @@ fit rows 6,027 (1992-01-02 to 2015-12-02), validation rows 986 (2016-01-04 to 20
 [raw_reader] saved (1s)
 [market_regime] fitting on fit years ...
 [market_regime] validation accuracy 0.688 (n=986); refitting on all training years ...
-[market_regime] saved (2s)
+[market_regime] saved (3s)
 [macro] fitting on fit years ...
 [macro] validation accuracy 0.688 (n=986); refitting on all training years ...
 [macro] saved (0s)
@@ -89,11 +89,11 @@ fit rows 6,027 (1992-01-02 to 2015-12-02), validation rows 986 (2016-01-04 to 20
 [dow_breadth] SKIPPED: ValueError: Found array with 0 sample(s) (shape=(0, 3)) while a minimum of 1 is required by SimpleImputer.
 [devils_advocate] fitting on fit years ...
 [devils_advocate] validation accuracy 0.312 (n=986); refitting on all training years ...
-[devils_advocate] saved (48s)
+[devils_advocate] saved (46s)
 {
   "devils_advocate": {
     "validation_accuracy": 0.3124,
-    "brier": 0.3065,
+    "brier": 0.3072,
     "n": 986,
     "index_accuracy": 0.3124
   },
@@ -129,7 +129,7 @@ fit rows 6,027 (1992-01-02 to 2015-12-02), validation rows 986 (2016-01-04 to 20
   },
   "news_reaction": {
     "validation_accuracy": 0.6876,
-    "brier": 0.2202,
+    "brier": 0.2253,
     "n": 986,
     "index_accuracy": 0.6876
   },
@@ -174,20 +174,20 @@ fit rows 6,027 (1992-01-02 to 2015-12-02), validation rows 986 (2016-01-04 to 20
   ],
   "trust": {
     "macro": 0.0,
-    "market_regime": 0.0148,
-    "mean_reversion": 0.1316,
-    "ml_forecaster": 0.0615,
-    "momentum": 0.1213,
+    "market_regime": 0.0147,
+    "mean_reversion": 0.1317,
+    "ml_forecaster": 0.0616,
+    "momentum": 0.1216,
     "news_reaction": 0.0,
     "pattern_oracle": 0.0,
-    "raw_reader": 0.0157,
-    "risk_officer": 0.1167
+    "raw_reader": 0.0156,
+    "risk_officer": 0.1171
   },
   "coefficients": {
-    "intercept": 0.3466,
-    "regime": -0.068,
-    "vol": -0.0648,
-    "p_wrong": 0.621
+    "intercept": 0.3469,
+    "regime": -0.0684,
+    "vol": -0.0645,
+    "p_wrong": 0.6233
   },
   "theta": 0.5,
   "lambda": 0.1,
@@ -201,7 +201,7 @@ fit rows 6,027 (1992-01-02 to 2015-12-02), validation rows 986 (2016-01-04 to 20
   },
   "simple_average": {
     "accuracy": 0.6876,
-    "brier": 0.2197
+    "brier": 0.2202
   },
   "judge_at_theta": {
     "theta": 0.5,
@@ -240,18 +240,51 @@ saved models\scenarios\DJI\mediator.pkl and models\scenarios\DJI\council_validat
 
 ===== strategy: python -m council.strategy
 {
-  "validation_rows": 198,
   "theta": 0.0,
-  "k": 1.5,
-  "best": {
-    "theta": 0.0,
-    "k": 1.5,
-    "score": 5.18920253533129,
-    "avg_profit": 5.18920253533129,
-    "buy_rate": 1.0,
-    "avg_amount": 500.0,
-    "lost_over_limit": 0.0,
-    "gapped_stops": 0.0
+  "k": Infinity,
+  "c": null,
+  "best_option": "c=1.0",
+  "best_beats_default_in_years": 0.5,
+  "walk_forward_years": [
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+  ],
+  "walk_forward_decisions": 801,
+  "sizing_mean_score": {
+    "k=0.5": 1.8615,
+    "k=1.0": 2.3263,
+    "k=1.5": 2.1997,
+    "k=2.0": 2.2375,
+    "k=3.0": 2.2375,
+    "k=5.0": 2.2375,
+    "k=inf": 2.2375,
+    "c=0.5": 2.1199,
+    "c=0.75": 2.0983,
+    "c=1.0": 2.3376,
+    "c=1.5": 2.1998,
+    "c=2.0": 1.8941
+  },
+  "direction_check_mean_score": {
+    "0.0": 5.1378,
+    "0.52": 5.1378,
+    "0.54": 4.745,
+    "0.56": 4.4199,
+    "0.58": 4.136,
+    "0.6": 3.7601
   }
 }
 
@@ -297,14 +330,14 @@ momentum                       342.0     0.652  0.227     1.000           0.007 
 mean_reversion                 342.0     0.652  0.228     1.000           0.007       0.007   0.548          0.023             0.023        -0.213         0.723
 ml_forecaster                  342.0     0.591  0.256     0.851           0.007       0.006   0.433          0.023             0.027        -0.213         0.385
 risk_officer                   342.0     0.643  0.231     0.991           0.007       0.007   0.537          0.023             0.024        -0.213         0.723
-news_reaction                  342.0     0.652  0.228     1.000           0.007       0.007   0.548          0.023             0.023        -0.213         0.723
+news_reaction                  342.0     0.652  0.231     1.000           0.007       0.007   0.548          0.023             0.023        -0.213         0.723
 pattern_oracle                 342.0     0.637  0.237     0.950           0.007       0.007   0.499          0.023             0.025        -0.213         0.650
 raw_reader                     342.0     0.652  0.228     1.000           0.007       0.007   0.548          0.023             0.023        -0.213         0.723
 market_regime                  342.0     0.652  0.228     1.000           0.007       0.007   0.548          0.023             0.023        -0.213         0.723
 macro                          342.0     0.637  0.250     0.787           0.008       0.006   0.504          0.020             0.026        -0.213         0.591
 majority_vote                  342.0     0.652    NaN     1.000           0.007       0.007   0.548          0.023             0.023        -0.213         0.723
-simple_average                 342.0     0.652  0.229     1.000           0.007       0.007   0.548          0.023             0.023        -0.213         0.723
-devils_advocate                342.0     0.348  0.322     0.000             NaN       0.000     NaN          0.000               NaN         0.000         0.000
+simple_average                 342.0     0.652  0.230     1.000           0.007       0.007   0.548          0.023             0.023        -0.213         0.723
+devils_advocate                342.0     0.348  0.320     0.000             NaN       0.000     NaN          0.000               NaN         0.000         0.000
 council                        342.0     0.591  0.231     0.886           0.003       0.003   0.244          0.020             0.023        -0.221         0.331
 ablation_risk_model_only       342.0     0.591    NaN     0.886           0.003       0.003   0.244          0.020             0.023        -0.221         0.331
 ablation_vol_formula_only      342.0     0.585    NaN     0.863           0.004       0.003   0.290          0.018             0.020        -0.175         0.564
@@ -341,7 +374,7 @@ ablation_simple_average_judge  0.0       NaN    NaN       NaN             NaN   
 random_at_council_rate         0.0       NaN    NaN       NaN             NaN         NaN     NaN            NaN               NaN
 
 ===== money validation: python -m eval.money validation
-validation: 198 decisions 2016-01-04 to 2019-12-02 | council strategy (tuned on validation): theta 0.0, risk budget K 1.5
+validation: 198 decisions 2016-01-04 to 2019-12-02 | council strategy (tuned on validation): theta 0.0, risk budget K inf
                         purchases  invested  total_profit  profit_per_100  lost_over_50  worst_loss  gapped_stops  S500_becomes  worst_drop
 Always buy                  198.0   99000.0       1138.99            1.15           1.0       59.53           0.0        831.55       -0.10
 Random, same buy rate       198.0   99000.0       1138.99            1.15           1.0       59.53           0.0        831.55       -0.10
@@ -349,9 +382,9 @@ Always buy + stop-loss      198.0   99000.0       1024.99            1.04       
 Council                     198.0   99000.0       1027.46            1.04           0.0       49.51           0.0        712.76       -0.23
 
 ===== money test: python -m eval.money test
-test: 342 decisions 2020-01-02 to 2026-10-15 | council strategy (tuned on validation): theta 0.0, risk budget K 1.5
-                        purchases   invested  total_profit  profit_per_100  lost_over_50  worst_loss  gapped_stops  S500_becomes  worst_drop
-Always buy                  342.0  171000.00       1280.81            0.75           5.0      168.45           0.0        861.66       -0.21
-Random, same buy rate       342.0  171000.00       1280.81            0.75           5.0      168.45           0.0        861.66       -0.21
-Always buy + stop-loss      342.0  171000.00       1306.60            0.76           2.0       53.83           2.0        879.71       -0.20
-Council                     342.0  170673.91       1286.45            0.75           2.0       53.83           2.0        854.66       -0.20
+test: 342 decisions 2020-01-02 to 2026-10-15 | council strategy (tuned on validation): theta 0.0, risk budget K inf
+                        purchases  invested  total_profit  profit_per_100  lost_over_50  worst_loss  gapped_stops  S500_becomes  worst_drop
+Always buy                  342.0  171000.0       1280.81            0.75           5.0      168.45           0.0        861.66       -0.21
+Random, same buy rate       342.0  171000.0       1280.81            0.75           5.0      168.45           0.0        861.66       -0.21
+Always buy + stop-loss      342.0  171000.0       1306.60            0.76           2.0       53.83           2.0        879.71       -0.20
+Council                     342.0  171000.0       1311.55            0.77           2.0       53.83           2.0        881.65       -0.20

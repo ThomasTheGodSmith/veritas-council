@@ -19,7 +19,8 @@ Keep this updated; it feeds the write-up's Sources section and the submission fo
 - **Kaggle, "Daily News for Stock Market Prediction"** (aaron7sun): top 25 r/worldnews headlines per day,
   Aug 2008 – Jul 2016. https://www.kaggle.com/datasets/aaron7sun/stocknews
 - **Arctic Shift Reddit archive** (API by Arthur Heitmann): r/worldnews post titles and scores, rebuilt the
-  same way for 2016–2026. Titles, scores and timestamps only, no usernames.
+  same way for July 2016 – Nov 2026 (2,607 Dow trading days, in the Kaggle file's layout). Titles, scores and
+  timestamps only, no usernames. Its labels use Dow prices from Yahoo Finance (^DJI).
   https://arctic-shift.photon-reddit.com
 - **Kaggle, "Massive Stock News Analysis DB for NLP Backtests"** (miguelaenlle): ticker-tagged company
   headlines, 2009–2020. https://www.kaggle.com/datasets/miguelaenlle/massive-stock-news-analysis-db-for-nlpbacktests

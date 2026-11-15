@@ -1,8 +1,9 @@
 """News loaders.
 
-Market news: the top 25 r/worldnews headlines per day, from two sources built the same way:
-  - Kaggle Combined_News_DJIA.csv (2008-08 to 2016-07)
-  - our Arctic Shift rebuild in reddit_days/*.json (2016-07 onward, still backfilling)
+Market news: the top 25 r/worldnews headlines per Dow trading day, from sources built the same way:
+  - Kaggle Combined_News_DJIA.csv (2008-08-08 to 2016-07-01)
+  - our Arctic Shift rebuild worldnews_djia_2016_2026.csv, in the same layout (2016-07-05 to 2026-11-13)
+  - reddit_days/*.json, only for days after that file ends (new days synced for the website)
 Company news: Kaggle "Massive Stock News" ticker-tagged headlines (2009-02 to 2020-06).
 
 `date` is the calendar day the headline was published. Reddit days are UTC, so some
@@ -39,14 +40,25 @@ def load_market_news() -> pd.DataFrame:
         "source": "kaggle_worldnews",
         "score": float("nan"),
     })
+    frames = [k]
+    rebuilt = NEWS / "worldnews_djia_2016_2026.csv"
+    if rebuilt.exists():
+        a = pd.read_csv(rebuilt, parse_dates=["Date"])
+        a = a.melt(id_vars=["Date"], value_vars=[f"Top{i}" for i in range(1, 26)],
+                   var_name="rank", value_name="headline").dropna(subset=["headline"])
+        a = pd.DataFrame({"date": a["Date"], "ticker": "DJIA", "headline": a["headline"].astype(str).str.strip(),
+                          "source": "arcticshift_worldnews", "score": float("nan")})
+        frames.append(a[a["date"] > k["date"].max()])            # the sources never overlap
+    last = max(f["date"].max() for f in frames)
     rows = []
     for path in sorted((NEWS / "reddit_days").glob("*.json")):
         day = json.loads(path.read_text(encoding="utf-8"))
+        if pd.Timestamp(day["date"]) <= last:
+            continue
         for post in day["top25"]:
             rows.append((pd.Timestamp(day["date"]), "DJIA", post["title"], "arcticshift_worldnews", post["score"]))
-    r = pd.DataFrame(rows, columns=["date", "ticker", "headline", "source", "score"])
-    r = r[r["date"] > k["date"].max()]  # the two sources never overlap
-    out = pd.concat([k, r], ignore_index=True)
+    frames.append(pd.DataFrame(rows, columns=["date", "ticker", "headline", "source", "score"]))
+    out = pd.concat([f for f in frames if len(f)], ignore_index=True)
     return out[out["headline"].str.len() > 0].sort_values("date").reset_index(drop=True)
 
 
